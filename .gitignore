@@ -1,0 +1,13 @@
+note/*.aux
+note/*.bbl
+note/*.blg
+note/*.fdb_latexmk
+note/*.fls
+note/*.log
+note/*.out
+plans/
+state.md
+BITACORA.md
+CODEMAP.md
+render.json
+.DS_Store

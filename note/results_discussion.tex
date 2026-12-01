@@ -1,0 +1,19 @@
+\input{../results/amap_vs_mp.tex}
+\paragraph{What the tables show.}
+(1) On random non-selective SPNs max-product is often not optimal, for MPE and even more
+for marginal MAP, where marginalisation removes the little determinism a random SPN has
+(\cref{tab:random}). Argmax-product closes most of the gap at a quadratic cost. Compared
+instance by instance with max-product it was strictly worse in \amaprandom{} random
+instances, and \amapislands{} island instances: \cref{ex:amap} is rare but not only a
+constructed case. (2) Branch and bound with the hybrid bound was
+exact everywhere by construction and, at these sizes, needed a median of a few hundred
+search nodes, against $2^{18}$ evaluations for brute force at $n=18$. (3) On SPNs with
+non-deterministic width $w=k$, the island algorithm enumerates exactly $2^{w}$ assignments
+per island, as \cref{prop:islands} predicts, and its time grows accordingly
+(\cref{fig:islands}); branch and bound, which prunes with the same bound, grows far more
+slowly on these instances. The proposition gives a worst-case guarantee; the bound does
+the practical work. (4) On the maximum-independent-set SPNs both approximate methods
+return a single-vertex set (every product node's own best assignment), so their gap is
+$\log\alpha(G)$, while branch and bound stays exact (\cref{tab:mis}): the hardness of
+\cref{thm:conaty} is visible already at $n=10$ for the approximations, not yet for exact
+search at these sizes.

@@ -1,0 +1,481 @@
+setting,n,size,method,gap,ms,nodes
+MPE,10,328,brute force,0.0,67.901542,0
+MPE,10,328,max-product,0.0,0.019917,1
+MPE,10,328,argmax-product,0.0,0.279,1
+MPE,10,328,branch and bound,0.0,0.196541,21
+MPE,10,364,brute force,0.0,3.071709,0
+MPE,10,364,max-product,0.0,0.00775,1
+MPE,10,364,argmax-product,0.0,0.3155,1
+MPE,10,364,branch and bound,0.0,0.257583,37
+MPE,10,340,brute force,0.0,2.856167,0
+MPE,10,340,max-product,0.15399237743154615,0.0065,1
+MPE,10,340,argmax-product,0.0,0.214125,1
+MPE,10,340,branch and bound,0.0,0.731125,171
+MPE,10,352,brute force,0.0,3.033458,0
+MPE,10,352,max-product,0.2631322025101088,0.006875,1
+MPE,10,352,argmax-product,0.0,0.236833,1
+MPE,10,352,branch and bound,0.0,0.471416,93
+MPE,10,334,brute force,0.0,2.831625,0
+MPE,10,334,max-product,0.0,0.006959,1
+MPE,10,334,argmax-product,0.0,0.186667,1
+MPE,10,334,branch and bound,0.0,0.192458,27
+MPE,10,340,brute force,0.0,2.883375,0
+MPE,10,340,max-product,0.0,0.007709,1
+MPE,10,340,argmax-product,0.0,0.218625,1
+MPE,10,340,branch and bound,0.0,0.456584,97
+MPE,10,352,brute force,0.0,2.9205,0
+MPE,10,352,max-product,0.0,0.007125,1
+MPE,10,352,argmax-product,0.0,0.228666,1
+MPE,10,352,branch and bound,0.0,0.486625,101
+MPE,10,382,brute force,0.0,3.374458,0
+MPE,10,382,max-product,0.0,0.008042,1
+MPE,10,382,argmax-product,0.0,0.316667,1
+MPE,10,382,branch and bound,0.0,0.299083,43
+MPE,10,376,brute force,0.0,3.224667,0
+MPE,10,376,max-product,0.2318000221886587,0.006875,1
+MPE,10,376,argmax-product,0.0,0.321834,1
+MPE,10,376,branch and bound,0.0,0.546916,105
+MPE,10,352,brute force,0.0,20.42725,0
+MPE,10,352,max-product,0.0,0.012,1
+MPE,10,352,argmax-product,0.0,0.236333,1
+MPE,10,352,branch and bound,0.0,0.425333,81
+MPE,10,352,brute force,0.0,2.853792,0
+MPE,10,352,max-product,0.0,0.006708,1
+MPE,10,352,argmax-product,0.0,0.272833,1
+MPE,10,352,branch and bound,0.0,0.234583,37
+MPE,10,352,brute force,0.0,2.90975,0
+MPE,10,352,max-product,0.8948283038078086,0.006666,1
+MPE,10,352,argmax-product,0.0,0.238916,1
+MPE,10,352,branch and bound,0.0,0.794584,173
+MPE,10,340,brute force,0.0,2.842375,0
+MPE,10,340,max-product,0.0,0.006709,1
+MPE,10,340,argmax-product,0.0,0.230458,1
+MPE,10,340,branch and bound,0.0,0.349917,69
+MPE,10,340,brute force,0.0,2.920041,0
+MPE,10,340,max-product,0.12681906899552065,0.006792,1
+MPE,10,340,argmax-product,0.0,0.205375,1
+MPE,10,340,branch and bound,0.0,0.465,99
+MPE,10,376,brute force,0.0,3.326417,0
+MPE,10,376,max-product,0.0,0.007959,1
+MPE,10,376,argmax-product,0.0,0.324208,1
+MPE,10,376,branch and bound,0.0,0.342041,55
+MPE,10,382,brute force,0.0,3.372416,0
+MPE,10,382,max-product,0.013477125510007681,0.0075,1
+MPE,10,382,argmax-product,0.013477125510007681,0.343,1
+MPE,10,382,branch and bound,0.0,0.507833,91
+MPE,10,376,brute force,0.0,3.325167,0
+MPE,10,376,max-product,0.0,0.007667,1
+MPE,10,376,argmax-product,0.0,0.325875,1
+MPE,10,376,branch and bound,0.0,0.3245,51
+MPE,10,352,brute force,0.0,3.132583,0
+MPE,10,352,max-product,0.13700482502952305,0.006875,1
+MPE,10,352,argmax-product,0.0,0.265417,1
+MPE,10,352,branch and bound,0.0,0.534458,105
+MPE,10,334,brute force,0.0,17.3435,0
+MPE,10,334,max-product,0.0,0.011,1
+MPE,10,334,argmax-product,0.0,0.236125,1
+MPE,10,334,branch and bound,0.0,0.438208,87
+MPE,10,352,brute force,0.0,2.952041,0
+MPE,10,352,max-product,0.05250993963590567,0.007291,1
+MPE,10,352,argmax-product,0.012601165241099999,0.269,1
+MPE,10,352,branch and bound,0.0,0.433625,85
+MMAP,10,358,brute force,0.0,30.024584,0
+MMAP,10,358,max-product,0.0,0.018625,1
+MMAP,10,358,argmax-product,0.0,0.296916,1
+MMAP,10,358,branch and bound,0.0,0.183,17
+MMAP,10,322,brute force,0.0,0.181583,0
+MMAP,10,322,max-product,0.0,0.014208,1
+MMAP,10,322,argmax-product,0.0,0.2095,1
+MMAP,10,322,branch and bound,0.0,0.123,11
+MMAP,10,376,brute force,0.0,0.194625,0
+MMAP,10,376,max-product,0.0,0.016334,1
+MMAP,10,376,argmax-product,0.0,0.387375,1
+MMAP,10,376,branch and bound,0.0,0.194541,19
+MMAP,10,352,brute force,0.0,0.180333,0
+MMAP,10,352,max-product,0.5849388203292758,0.01475,1
+MMAP,10,352,argmax-product,0.0,0.281667,1
+MMAP,10,352,branch and bound,0.0,0.315792,35
+MMAP,10,364,brute force,0.0,0.191917,0
+MMAP,10,364,max-product,0.37521008681901646,0.015083,1
+MMAP,10,364,argmax-product,0.0,0.287917,1
+MMAP,10,364,branch and bound,0.0,0.282708,31
+MMAP,10,328,brute force,0.0,0.165833,0
+MMAP,10,328,max-product,0.0,0.013833,1
+MMAP,10,328,argmax-product,0.0,0.222125,1
+MMAP,10,328,branch and bound,0.0,0.153,15
+MMAP,10,328,brute force,0.0,0.17275,0
+MMAP,10,328,max-product,0.0,0.014083,1
+MMAP,10,328,argmax-product,0.0,0.255834,1
+MMAP,10,328,branch and bound,0.0,0.174459,19
+MMAP,10,310,brute force,0.0,0.170334,0
+MMAP,10,310,max-product,0.3143924993991374,0.013875,1
+MMAP,10,310,argmax-product,0.04053799220815968,0.226209,1
+MMAP,10,310,branch and bound,0.0,0.226666,27
+MMAP,10,388,brute force,0.0,0.208625,0
+MMAP,10,388,max-product,0.16314851724774782,0.016459,1
+MMAP,10,388,argmax-product,0.16314851724774782,0.326583,1
+MMAP,10,388,branch and bound,0.0,0.210459,19
+MMAP,10,352,brute force,0.0,0.189292,0
+MMAP,10,352,max-product,0.0,0.015292,1
+MMAP,10,352,argmax-product,0.0,0.282708,1
+MMAP,10,352,branch and bound,0.0,0.174791,17
+MMAP,10,322,brute force,0.0,0.169791,0
+MMAP,10,322,max-product,0.05117917395711746,0.014125,1
+MMAP,10,322,argmax-product,0.012839419984165268,0.177333,1
+MMAP,10,322,branch and bound,0.0,0.28675,37
+MMAP,10,352,brute force,0.0,0.194375,0
+MMAP,10,352,max-product,0.05426148214540305,0.015334,1
+MMAP,10,352,argmax-product,0.05426148214540305,0.24,1
+MMAP,10,352,branch and bound,0.0,0.194292,19
+MMAP,10,346,brute force,0.0,0.1815,0
+MMAP,10,346,max-product,0.5541884689548269,0.014583,1
+MMAP,10,346,argmax-product,0.0,0.339333,1
+MMAP,10,346,branch and bound,0.0,0.256791,29
+MMAP,10,334,brute force,0.0,0.170375,0
+MMAP,10,334,max-product,0.14701586613462458,0.013583,1
+MMAP,10,334,argmax-product,0.0,0.20975,1
+MMAP,10,334,branch and bound,0.0,0.322291,41
+MMAP,10,340,brute force,0.0,0.171166,0
+MMAP,10,340,max-product,0.260854947173752,0.013792,1
+MMAP,10,340,argmax-product,0.0,0.228625,1
+MMAP,10,340,branch and bound,0.0,0.208833,23
+MMAP,10,328,brute force,0.0,0.177458,0
+MMAP,10,328,max-product,0.0,0.014125,1
+MMAP,10,328,argmax-product,0.0,0.237834,1
+MMAP,10,328,branch and bound,0.0,0.12525,11
+MMAP,10,340,brute force,0.0,0.18075,0
+MMAP,10,340,max-product,0.0,0.014916,1
+MMAP,10,340,argmax-product,0.0,0.266708,1
+MMAP,10,340,branch and bound,0.0,0.1295,11
+MMAP,10,322,brute force,0.0,0.179083,0
+MMAP,10,322,max-product,0.14125654666547582,0.014542,1
+MMAP,10,322,argmax-product,0.14125654666547582,0.230291,1
+MMAP,10,322,branch and bound,0.0,0.217625,25
+MMAP,10,322,brute force,0.0,0.176,0
+MMAP,10,322,max-product,0.0,0.014166,1
+MMAP,10,322,argmax-product,0.0,0.236,1
+MMAP,10,322,branch and bound,0.0,0.137667,13
+MMAP,10,382,brute force,0.0,0.211542,0
+MMAP,10,382,max-product,0.06972187776060901,0.01675,1
+MMAP,10,382,argmax-product,0.0,0.343,1
+MMAP,10,382,branch and bound,0.0,0.314792,33
+MPE,14,502,brute force,0.0,257.837125,0
+MPE,14,502,max-product,0.26546249927186416,0.015583,1
+MPE,14,502,argmax-product,0.0,0.52,1
+MPE,14,502,branch and bound,0.0,0.514334,59
+MPE,14,472,brute force,0.0,111.818834,0
+MPE,14,472,max-product,0.09554534439522211,0.013083,1
+MPE,14,472,argmax-product,0.17842166455912611,0.43275,1
+MPE,14,472,branch and bound,0.0,1.088959,177
+MPE,14,490,brute force,0.0,114.874125,0
+MPE,14,490,max-product,0.0,0.012333,1
+MPE,14,490,argmax-product,0.0,0.411208,1
+MPE,14,490,branch and bound,0.0,0.484834,59
+MPE,14,454,brute force,0.0,107.210958,0
+MPE,14,454,max-product,0.20158634154806343,0.011334,1
+MPE,14,454,argmax-product,0.0,0.320416,1
+MPE,14,454,branch and bound,0.0,1.016042,171
+MPE,14,484,brute force,0.0,113.48925,0
+MPE,14,484,max-product,0.0,0.012042,1
+MPE,14,484,argmax-product,0.0,0.452542,1
+MPE,14,484,branch and bound,0.0,1.507125,249
+MPE,14,514,brute force,0.0,123.304292,0
+MPE,14,514,max-product,0.18851397719982632,0.0135,1
+MPE,14,514,argmax-product,0.07696891273639928,0.556625,1
+MPE,14,514,branch and bound,0.0,4.355333,707
+MPE,14,484,brute force,0.0,114.28475,0
+MPE,14,484,max-product,0.0,0.011916,1
+MPE,14,484,argmax-product,0.0,0.457583,1
+MPE,14,484,branch and bound,0.0,0.6145,85
+MPE,14,478,brute force,0.0,112.800583,0
+MPE,14,478,max-product,0.0,0.011916,1
+MPE,14,478,argmax-product,0.0,0.361292,1
+MPE,14,478,branch and bound,0.0,0.679958,99
+MPE,14,496,brute force,0.0,118.472125,0
+MPE,14,496,max-product,0.0,0.012083,1
+MPE,14,496,argmax-product,0.0,0.53375,1
+MPE,14,496,branch and bound,0.0,1.551417,253
+MPE,14,466,brute force,0.0,116.544292,0
+MPE,14,466,max-product,0.0,0.013375,1
+MPE,14,466,argmax-product,0.0,0.345125,1
+MPE,14,466,branch and bound,0.0,1.154,201
+MPE,14,472,brute force,0.0,112.569958,0
+MPE,14,472,max-product,0.0,0.013833,1
+MPE,14,472,argmax-product,0.0,0.432,1
+MPE,14,472,branch and bound,0.0,0.8085,125
+MPE,14,514,brute force,0.0,123.689,0
+MPE,14,514,max-product,0.20565465976871256,0.013,1
+MPE,14,514,argmax-product,0.0,0.586125,1
+MPE,14,514,branch and bound,0.0,1.727083,267
+MPE,14,472,brute force,0.0,112.399667,0
+MPE,14,472,max-product,0.0,0.012291,1
+MPE,14,472,argmax-product,0.0,0.379833,1
+MPE,14,472,branch and bound,0.0,1.008292,163
+MPE,14,508,brute force,0.0,122.324875,0
+MPE,14,508,max-product,0.1920898453350972,0.012292,1
+MPE,14,508,argmax-product,0.1920898453350972,0.557375,1
+MPE,14,508,branch and bound,0.0,3.410625,569
+MPE,14,478,brute force,0.0,115.355791,0
+MPE,14,478,max-product,0.0,0.014125,1
+MPE,14,478,argmax-product,0.0,0.396083,1
+MPE,14,478,branch and bound,0.0,0.624958,89
+MPE,14,448,brute force,0.0,110.537542,0
+MPE,14,448,max-product,0.0,0.01175,1
+MPE,14,448,argmax-product,0.0,0.2515,1
+MPE,14,448,branch and bound,0.0,0.738666,121
+MPE,14,478,brute force,0.0,117.111375,0
+MPE,14,478,max-product,0.0,0.013625,1
+MPE,14,478,argmax-product,0.0,0.446458,1
+MPE,14,478,branch and bound,0.0,1.001125,157
+MPE,14,484,brute force,0.0,117.194709,0
+MPE,14,484,max-product,0.0,0.014,1
+MPE,14,484,argmax-product,0.0,0.385042,1
+MPE,14,484,branch and bound,0.0,1.114583,179
+MPE,14,466,brute force,0.0,111.755791,0
+MPE,14,466,max-product,0.0,0.01225,1
+MPE,14,466,argmax-product,0.0,0.385209,1
+MPE,14,466,branch and bound,0.0,0.503708,69
+MPE,14,472,brute force,0.0,111.576958,0
+MPE,14,472,max-product,0.0,0.011833,1
+MPE,14,472,argmax-product,0.0,0.337917,1
+MPE,14,472,branch and bound,0.0,0.446541,59
+MMAP,14,490,brute force,0.0,37.716625,0
+MMAP,14,490,max-product,0.0,0.024167,1
+MMAP,14,490,argmax-product,0.0,0.459375,1
+MMAP,14,490,branch and bound,0.0,0.437208,35
+MMAP,14,484,brute force,0.0,0.993375,0
+MMAP,14,484,max-product,0.11404915095879842,0.021625,1
+MMAP,14,484,argmax-product,0.0,0.444292,1
+MMAP,14,484,branch and bound,0.0,0.382667,31
+MMAP,14,436,brute force,0.0,0.898791,0
+MMAP,14,436,max-product,0.0,0.019041,1
+MMAP,14,436,argmax-product,0.0,0.309167,1
+MMAP,14,436,branch and bound,0.0,0.484041,47
+MMAP,14,490,brute force,0.0,1.026458,0
+MMAP,14,490,max-product,0.02323672459674242,0.02175,1
+MMAP,14,490,argmax-product,0.02323672459674242,0.487792,1
+MMAP,14,490,branch and bound,0.0,0.954416,91
+MMAP,14,508,brute force,0.0,1.039958,0
+MMAP,14,508,max-product,0.0,0.022208,1
+MMAP,14,508,argmax-product,0.0,0.6015,1
+MMAP,14,508,branch and bound,0.0,0.573875,49
+MMAP,14,502,brute force,0.0,3.252708,0
+MMAP,14,502,max-product,0.05290303530073226,0.023167,1
+MMAP,14,502,argmax-product,0.05290303530073226,0.541875,1
+MMAP,14,502,branch and bound,0.0,0.595292,51
+MMAP,14,532,brute force,0.0,1.129625,0
+MMAP,14,532,max-product,0.10190666536746251,0.023084,1
+MMAP,14,532,argmax-product,0.0,0.644291,1
+MMAP,14,532,branch and bound,0.0,0.810292,67
+MMAP,14,478,brute force,0.0,0.9865,0
+MMAP,14,478,max-product,0.0,0.021,1
+MMAP,14,478,argmax-product,0.0,0.517375,1
+MMAP,14,478,branch and bound,0.0,0.4995,45
+MMAP,14,478,brute force,0.0,0.950125,0
+MMAP,14,478,max-product,0.12044476798148374,0.020833,1
+MMAP,14,478,argmax-product,0.0,0.415917,1
+MMAP,14,478,branch and bound,0.0,0.975084,97
+MMAP,14,484,brute force,0.0,0.984542,0
+MMAP,14,484,max-product,0.11432967099469149,0.021125,1
+MMAP,14,484,argmax-product,0.0,0.496916,1
+MMAP,14,484,branch and bound,0.0,0.401333,33
+MMAP,14,478,brute force,0.0,1.014584,0
+MMAP,14,478,max-product,0.0,0.0215,1
+MMAP,14,478,argmax-product,0.0,0.513417,1
+MMAP,14,478,branch and bound,0.0,0.567834,51
+MMAP,14,472,brute force,0.0,0.960041,0
+MMAP,14,472,max-product,0.0,0.020667,1
+MMAP,14,472,argmax-product,0.0,0.425625,1
+MMAP,14,472,branch and bound,0.0,0.36725,31
+MMAP,14,472,brute force,0.0,0.956375,0
+MMAP,14,472,max-product,0.0,0.0205,1
+MMAP,14,472,argmax-product,0.0,0.388958,1
+MMAP,14,472,branch and bound,0.0,0.31325,25
+MMAP,14,472,brute force,0.0,0.968,0
+MMAP,14,472,max-product,0.0,0.02075,1
+MMAP,14,472,argmax-product,0.0,0.427,1
+MMAP,14,472,branch and bound,0.0,0.241542,17
+MMAP,14,484,brute force,0.0,0.974709,0
+MMAP,14,484,max-product,0.07199348129720207,0.020625,1
+MMAP,14,484,argmax-product,0.07199348129720207,0.491709,1
+MMAP,14,484,branch and bound,0.0,0.553875,49
+MMAP,14,448,brute force,0.0,0.95875,0
+MMAP,14,448,max-product,0.005379560229386904,0.019667,1
+MMAP,14,448,argmax-product,0.005379560229386904,0.312833,1
+MMAP,14,448,branch and bound,0.0,0.855042,87
+MMAP,14,478,brute force,0.0,0.978542,0
+MMAP,14,478,max-product,0.0,0.021209,1
+MMAP,14,478,argmax-product,0.0,0.474292,1
+MMAP,14,478,branch and bound,0.0,0.631958,57
+MMAP,14,502,brute force,0.0,1.0695,0
+MMAP,14,502,max-product,0.25910315090184177,0.02775,1
+MMAP,14,502,argmax-product,0.0,0.518458,1
+MMAP,14,502,branch and bound,0.0,0.408042,31
+MMAP,14,502,brute force,0.0,1.076833,0
+MMAP,14,502,max-product,0.5615040578328427,0.023667,1
+MMAP,14,502,argmax-product,0.04980914386096025,0.580458,1
+MMAP,14,502,branch and bound,0.0,0.883292,73
+MMAP,14,484,brute force,0.0,1.069,0
+MMAP,14,484,max-product,0.29093923442117653,0.021667,1
+MMAP,14,484,argmax-product,0.0,0.43375,1
+MMAP,14,484,branch and bound,0.0,0.6195,55
+MPE,18,628,brute force,0.0,2502.785833,0
+MPE,18,628,max-product,0.0,0.016958,1
+MPE,18,628,argmax-product,0.0,0.805292,1
+MPE,18,628,branch and bound,0.0,2.324625,285
+MPE,18,598,brute force,0.0,2228.001083,0
+MPE,18,598,max-product,0.005862980542405083,0.01975,1
+MPE,18,598,argmax-product,0.0,0.605542,1
+MPE,18,598,branch and bound,0.0,1.381417,167
+MPE,18,604,brute force,0.0,2277.2635,0
+MPE,18,604,max-product,0.3958169928509214,0.016167,1
+MPE,18,604,argmax-product,0.07497733680154717,0.629417,1
+MPE,18,604,branch and bound,0.0,2.417292,323
+MPE,18,628,brute force,0.0,2370.537083,0
+MPE,18,628,max-product,0.24977518136987076,0.017166,1
+MPE,18,628,argmax-product,0.0,0.765708,1
+MPE,18,628,branch and bound,0.0,6.799958,881
+MPE,18,544,brute force,0.0,2073.927375,0
+MPE,18,544,max-product,0.0,0.01475,1
+MPE,18,544,argmax-product,0.0,0.371667,1
+MPE,18,544,branch and bound,0.0,1.241875,171
+MPE,18,598,brute force,0.0,2269.332625,0
+MPE,18,598,max-product,0.0,0.016,1
+MPE,18,598,argmax-product,0.0,0.520625,1
+MPE,18,598,branch and bound,0.0,1.450542,179
+MPE,18,598,brute force,0.0,2317.627958,0
+MPE,18,598,max-product,0.0,0.016292,1
+MPE,18,598,argmax-product,0.0,0.533875,1
+MPE,18,598,branch and bound,0.0,1.275375,151
+MPE,18,640,brute force,0.0,2387.323583,0
+MPE,18,640,max-product,0.0,0.019833,1
+MPE,18,640,argmax-product,0.0,0.853333,1
+MPE,18,640,branch and bound,0.0,4.008375,517
+MPE,18,592,brute force,0.0,2259.241625,0
+MPE,18,592,max-product,0.0,0.016375,1
+MPE,18,592,argmax-product,0.0,0.560625,1
+MPE,18,592,branch and bound,0.0,1.510209,193
+MPE,18,592,brute force,0.0,2285.214291,0
+MPE,18,592,max-product,0.3666681084326413,0.016667,1
+MPE,18,592,argmax-product,0.0,0.590458,1
+MPE,18,592,branch and bound,0.0,2.399334,321
+MPE,18,604,brute force,0.0,2375.305541,0
+MPE,18,604,max-product,0.0,0.017916,1
+MPE,18,604,argmax-product,0.0,0.618375,1
+MPE,18,604,branch and bound,0.0,0.886125,93
+MPE,18,598,brute force,0.0,2398.459583,0
+MPE,18,598,max-product,0.12335582058916472,0.017125,1
+MPE,18,598,argmax-product,0.0,0.521875,1
+MPE,18,598,branch and bound,0.0,3.879708,531
+MPE,18,586,brute force,0.0,2308.52275,0
+MPE,18,586,max-product,0.08627537879253833,0.016208,1
+MPE,18,586,argmax-product,0.0,0.548167,1
+MPE,18,586,branch and bound,0.0,1.758375,233
+MPE,18,616,brute force,0.0,2339.5505,0
+MPE,18,616,max-product,0.1709980884018849,0.016833,1
+MPE,18,616,argmax-product,0.0,0.694875,1
+MPE,18,616,branch and bound,0.0,2.721375,351
+MPE,18,556,brute force,0.0,2106.906125,0
+MPE,18,556,max-product,0.0,0.01525,1
+MPE,18,556,argmax-product,0.0,0.387791,1
+MPE,18,556,branch and bound,0.0,1.702542,249
+MPE,18,580,brute force,0.0,2228.774666,0
+MPE,18,580,max-product,0.0,0.015875,1
+MPE,18,580,argmax-product,0.0,0.508792,1
+MPE,18,580,branch and bound,0.0,0.534167,51
+MPE,18,622,brute force,0.0,2358.716375,0
+MPE,18,622,max-product,0.0,0.017541,1
+MPE,18,622,argmax-product,0.0,0.679458,1
+MPE,18,622,branch and bound,0.0,2.913,363
+MPE,18,628,brute force,0.0,2372.027208,0
+MPE,18,628,max-product,0.0,0.018666,1
+MPE,18,628,argmax-product,0.0,0.7765,1
+MPE,18,628,branch and bound,0.0,3.128291,375
+MPE,18,538,brute force,0.0,2139.687875,0
+MPE,18,538,max-product,0.046657847419263376,0.015291,1
+MPE,18,538,argmax-product,0.0,0.315917,1
+MPE,18,538,branch and bound,0.0,5.686125,901
+MPE,18,616,brute force,0.0,2309.768584,0
+MPE,18,616,max-product,0.13755539331655786,0.016959,1
+MPE,18,616,argmax-product,0.13755539331655786,0.626416,1
+MPE,18,616,branch and bound,0.0,0.771417,79
+MMAP,18,634,brute force,0.0,50.363792,0
+MMAP,18,634,max-product,0.12370204190223699,0.033834,1
+MMAP,18,634,argmax-product,0.0,0.847333,1
+MMAP,18,634,branch and bound,0.0,1.532166,107
+MMAP,18,640,brute force,0.0,5.652833,0
+MMAP,18,640,max-product,0.14595117014936143,0.030292,1
+MMAP,18,640,argmax-product,0.0,0.939292,1
+MMAP,18,640,branch and bound,0.0,2.189042,155
+MMAP,18,574,brute force,0.0,5.174209,0
+MMAP,18,574,max-product,0.0,0.027459,1
+MMAP,18,574,argmax-product,0.0,0.596708,1
+MMAP,18,574,branch and bound,0.0,0.674416,47
+MMAP,18,634,brute force,0.0,5.72575,0
+MMAP,18,634,max-product,0.7707163398877181,0.02975,1
+MMAP,18,634,argmax-product,0.0,0.811875,1
+MMAP,18,634,branch and bound,0.0,1.560041,109
+MMAP,18,586,brute force,0.0,5.281167,0
+MMAP,18,586,max-product,0.618840771595691,0.027,1
+MMAP,18,586,argmax-product,0.0,0.577417,1
+MMAP,18,586,branch and bound,0.0,0.56775,35
+MMAP,18,580,brute force,0.0,5.275833,0
+MMAP,18,580,max-product,0.0,0.026708,1
+MMAP,18,580,argmax-product,0.0,0.566042,1
+MMAP,18,580,branch and bound,0.0,0.704166,49
+MMAP,18,604,brute force,0.0,5.446667,0
+MMAP,18,604,max-product,0.06627679564445632,0.028875,1
+MMAP,18,604,argmax-product,0.0,0.718291,1
+MMAP,18,604,branch and bound,0.0,0.962792,67
+MMAP,18,580,brute force,0.0,5.050917,0
+MMAP,18,580,max-product,0.0,0.025208,1
+MMAP,18,580,argmax-product,0.0,0.503208,1
+MMAP,18,580,branch and bound,0.0,0.717042,51
+MMAP,18,622,brute force,0.0,5.412417,0
+MMAP,18,622,max-product,0.0,0.028833,1
+MMAP,18,622,argmax-product,0.0,0.758209,1
+MMAP,18,622,branch and bound,0.0,0.609917,37
+MMAP,18,622,brute force,0.0,5.656084,0
+MMAP,18,622,max-product,0.20023660744850424,0.032709,1
+MMAP,18,622,argmax-product,0.199198995640816,0.742375,1
+MMAP,18,622,branch and bound,0.0,1.838416,125
+MMAP,18,622,brute force,0.0,5.382458,0
+MMAP,18,622,max-product,0.48578426644695405,0.029834,1
+MMAP,18,622,argmax-product,0.12890535652808932,0.810125,1
+MMAP,18,622,branch and bound,0.0,2.003209,147
+MMAP,18,598,brute force,0.0,5.180042,0
+MMAP,18,598,max-product,0.9052964995416177,0.027958,1
+MMAP,18,598,argmax-product,0.0,0.603709,1
+MMAP,18,598,branch and bound,0.0,1.067,75
+MMAP,18,586,brute force,0.0,5.017083,0
+MMAP,18,586,max-product,0.0,0.027125,1
+MMAP,18,586,argmax-product,0.0,0.554,1
+MMAP,18,586,branch and bound,0.0,0.734667,53
+MMAP,18,604,brute force,0.0,5.269958,0
+MMAP,18,604,max-product,1.1834236080332623,0.029208,1
+MMAP,18,604,argmax-product,0.0,0.745292,1
+MMAP,18,604,branch and bound,0.0,2.26775,169
+MMAP,18,634,brute force,0.0,5.505916,0
+MMAP,18,634,max-product,0.7376083060044598,0.029292,1
+MMAP,18,634,argmax-product,0.0,0.826583,1
+MMAP,18,634,branch and bound,0.0,3.307583,243
+MMAP,18,616,brute force,0.0,10.27075,0
+MMAP,18,616,max-product,0.0,0.030375,1
+MMAP,18,616,argmax-product,0.0,0.710833,1
+MMAP,18,616,branch and bound,0.0,1.806541,133
+MMAP,18,586,brute force,0.0,5.069917,0
+MMAP,18,586,max-product,0.22997881059549385,0.027667,1
+MMAP,18,586,argmax-product,0.0,0.629125,1
+MMAP,18,586,branch and bound,0.0,1.503542,113
+MMAP,18,580,brute force,0.0,5.215416,0
+MMAP,18,580,max-product,0.0,0.028,1
+MMAP,18,580,argmax-product,0.0,0.65925,1
+MMAP,18,580,branch and bound,0.0,1.528667,119
+MMAP,18,640,brute force,0.0,5.751167,0
+MMAP,18,640,max-product,0.0,0.031292,1
+MMAP,18,640,argmax-product,0.0,0.825959,1
+MMAP,18,640,branch and bound,0.0,0.686208,41
+MMAP,18,604,brute force,0.0,5.380417,0
+MMAP,18,604,max-product,0.0,0.029125,1
+MMAP,18,604,argmax-product,0.0,0.6385,1
+MMAP,18,604,branch and bound,0.0,0.563625,35

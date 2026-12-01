@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[numbers,sort]{natbib}
+\usepackage{pgfplots}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise]{cleveref}
+\pgfplotsset{compat=1.18}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\scp}{\mathrm{sc}}
+\newcommand{\ch}{\mathrm{ch}}
+\newcommand{\val}{\mathrm{val}}
+\newcommand{\MMAP}{\mathrm{MMAP}}
+\newcommand{\nd}{\mathcal{N}}
+
+\title{When is MAP tractable in non-selective sum-product networks?\\[2pt]
+\large A short survey, a parameterised sufficient condition, and experiments}
+\author{Eden Rochman}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+PlantingSpace lists the question ``Under what conditions can we tractably find MAP in
+non-selective sum-product networks?'' as an example research task. This note collects
+the known answers with exact references, and adds one elementary but useful
+observation. Known: MAP (most probable explanation) is NP-hard already for tree-shaped
+SPNs of height two and hard to approximate within $2^{s^\varepsilon}$ for height three;
+it is linear-time when every sum node is deterministic with respect to the variables
+being maximised (selectivity for MPE, marginal determinism for marginal MAP).
+Added: if every sum node that is \emph{not} certified deterministic contains at most $w$
+query variables, MAP is solvable exactly in time $O(|\nd|\,d^{w}\,|S|)$, i.e.\ fixed-parameter
+tractable in this \emph{non-deterministic width} $w$. Non-determinism over marginalised
+(latent) variables is free. The width is the right kind of parameter: the number of
+non-deterministic sum nodes is not (one such node already gives NP-hardness), and neither
+is tree shape, height or fan-in. We also give a two-variable SPN on which argmax-product
+returns a worse solution than max-product, contrary to a published claim. A Julia package implements exact and approximate
+solvers; experiments on synthetic SPNs show where max-product fails and how exact solvers
+scale with $w$.
+\end{abstract}
+
+\section{Introduction}
+
+Sum-product networks (SPNs) \cite{poon2011} compute marginals in time linear in their
+size, which is why they are used as tractable density estimators. Maximisation is
+different: finding a most probable assignment is NP-hard in general SPNs
+\cite{peharz2017,conaty2017,mei2018}. The classical tractable case is \emph{selective}
+SPNs \cite{peharz2017}, where every sum node has at most one non-zero child for each
+input, and max-product (the Viterbi-style algorithm) is exact. The question is what
+happens without selectivity.
+
+\paragraph{Short answer.} (i) Without further assumptions there is no hope: exact MAP is
+NP-hard even for trees of height 2 and essentially inapproximable for height 3
+(\cref{sec:hardness}). (ii) What matters is determinism \emph{with respect to the query}:
+sum nodes that are deterministic once the query and evidence variables are fixed can be
+maximised locally; non-deterministic sum nodes whose scope contains no query variable
+cost nothing (\cref{thm:qdet}). (iii) The cost of the remaining non-deterministic sum
+nodes is exponential only in the number $w$ of query variables they contain
+(\cref{prop:islands}), so MAP is fixed-parameter tractable in $w$; this is tight in the
+sense that $w$ cannot be replaced by the number of such nodes, the height, the tree
+shape or the fan-in (\cref{sec:tight}). (iv) In the general case, exact branch and bound
+with circuit upper bounds and argmax-product are the practical tools (\cref{sec:algos}).
+
+Claims marked with a citation are taken from the cited source (theorem numbers refer to
+that source). \Cref{prop:islands} and the remarks in \cref{sec:tight} are elementary
+consequences that we prove here; we do not claim they are new, only that we did not
+find them stated in this form.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Let $X=(X_1,\dots,X_n)$ be categorical variables with $|\val(X_v)|\le d$.
+An SPN $S$ is a rooted DAG whose leaves are univariate distributions over one variable,
+whose internal nodes are sums (with non-negative edge weights $w_{n,c}$) or products.
+The \emph{scope} $\scp(n)$ of a node is the set of variables below it; $S_n$ is the
+function computed by node $n$; $|S|$ is the number of edges.
+A sum node is \emph{smooth} (complete) if its children have the same scope; a product
+node is \emph{decomposable} if its children have pairwise disjoint scopes. Throughout,
+$S$ is smooth and decomposable with normalised weights and leaves, so it represents a
+distribution, and the marginal probability of any partial assignment is obtained in one
+upward pass by replacing each leaf of an unobserved variable with its sum over states
+(i.e.\ by $1$) \cite{poon2011,darwiche2003}.
+
+\paragraph{Queries.} Partition the variables into query $Q$, evidence $E$ (observed as
+$e$) and hidden $H$. Marginal MAP asks for
+\[
+  \MMAP(Q,e)=\arg\max_{q\in\val(Q)} S(q,e),\qquad S(q,e)=\textstyle\sum_{h}S(q,h,e).
+\]
+MPE (most probable explanation) is the case $H=\emptyset$. Terminology varies: Conaty et
+al.\ \cite{conaty2017} call MPE ``MAP''; Mei et al.\ \cite{mei2018} use MAP for the
+general case. Because marginalisation is linear in an SPN, the general case reduces to
+the case without hidden variables in linear time: sum out $H$ at the leaves and
+condition on $e$ \cite[Def.~1 and remark]{conaty2017}, \cite[Alg.~1]{mei2018}. In
+Bayesian networks, by contrast, marginal MAP is $\mathrm{NP}^{\mathrm{PP}}$-complete
+\cite{park2004} and inherently harder than MPE (as noted in \cite{peharz2017}). The catch, central to this note, is that the reduction
+does \emph{not} preserve selectivity (\cref{ex:nb}).
+
+\paragraph{Determinism.} The \emph{support} of $S_n$ is $\{x: S_n(x)>0\}$.
+A sum node is \emph{deterministic} (selective) if its children have pairwise disjoint
+supports; an SPN is selective if all its sum nodes are \cite{peharz2017,darwiche2003,vergari2021}.
+(Peharz et al.\ \cite{peharz2017} define selectivity structurally, ``for all choices of
+weights''; Conaty et al.\ \cite{conaty2017} and Vergari et al.\ \cite{vergari2021} use
+supports. We use supports.) Determinism with respect to a subset of variables is the
+property that matters for marginal MAP:
+
+\begin{definition}[Marginal / $Q$-determinism \cite{choi2020pc,choi2022}]
+A sum node $n$ is \emph{$(Q,e)$-deterministic} if for every $q\in\val(Q)$ at most one child
+$c$ has $S_c(q,e)>0$ (hidden variables summed out). Choi et al.\
+\cite[Def.~40]{choi2020pc}, \cite[Def.~2]{choi2022} define $Q$-determinism without evidence;
+evidence can be absorbed into the leaves \cite{choi2022}, and $(Q\cup E)$-determinism implies
+$(Q,e)$-determinism for every $e$.
+\end{definition}
+
+A cheap sufficient certificate, used in our code: a variable $v\in\scp(n)\setminus H$ such
+that the children of $n$ give positive mass to pairwise disjoint sets of states of $v$.
+
+\section{What is known}\label{sec:known}
+
+\subsection{Tractable cases}
+
+\begin{theorem}[Peharz et al.\ \cite{peharz2017}, Thm.~2]\label{thm:selective}
+If $S$ is selective, the max-product network (sums replaced by weighted maxima, leaves by
+their maxima) computes $\max_x S(x)$ at every node, and Viterbi-style backtracking returns
+a maximiser. MPE is therefore solvable in time $O(|S|)$.
+\end{theorem}
+The same statement for deterministic, decomposable and smooth arithmetic circuits is
+\cite[Thm.~3]{choi2017}; Peharz et al.\ note that it had been derived before for
+arithmetic circuits of Bayesian networks.
+
+\begin{theorem}[Choi, Vergari, Van den Broeck \cite{choi2020pc}, Prop.~41; see also \cite{choi2022}]\label{thm:qdet}
+If $S$ is smooth, decomposable and every sum node whose scope contains a query variable is
+$Q$-deterministic, then replacing exactly those sum nodes by weighted maxima (and
+maximising, summing or fixing leaves of query, hidden and evidence variables) computes
+$\max_q S(q,e)$ in time $O(|S|)$.
+\end{theorem}
+Choi et al.\ \cite{choi2020pc} also show by example that $Q$-determinism is sufficient but not
+necessary, and Choi et al.\ \cite{choi2022} note that enforcing it on an arbitrary circuit is
+intractable in general and must be done separately for each query set $Q$.
+
+\subsection{Hardness}\label{sec:hardness}
+
+\begin{theorem}[Conaty, Mau\'a, de Campos \cite{conaty2017}]\label{thm:conaty}
+Let $m$ be the number of internal nodes and $s$ the input size.
+(a) MPE in SPNs is NP-complete even without evidence for trees of height 2 (Thm.~1, by
+reduction from maximum independent set);
+(b) unless P=NP, there is no $(m-1)^{\varepsilon}$-approximation for height 2, for any
+$0\le\varepsilon<1$ (Cor.~1), while an $(m-1)$-approximation exists (Thm.~2);
+(c) unless P=NP, there is no $2^{s^{\varepsilon}}$-approximation for trees of height 3
+(Thm.~3);
+(d) max-product is a $\prod_{n\text{ sum}}|\ch(n)|$-approximation (Thm.~4), hence a
+$2^{c\cdot s}$-approximation for some $c<1$ (Cor.~2);
+(e) argmax-product, which at each sum node evaluates the candidate solutions of all its
+children on the sum node itself, takes quadratic time and can be better than max-product
+by more than a factor $2^{m'}$, with $m'$ the number of sum nodes (Thm.~5; see
+\cref{ex:amap} for the other half of that theorem).
+\end{theorem}
+
+Mei et al.\ \cite[Thm.~1]{mei2018} prove that approximating MAP within $2^{|S|^{\delta}}$ is
+NP-hard for any fixed $0\le\delta<1$, by translating tree-shaped Bayesian networks, for
+which de Campos \cite[Thm.~6]{decampos2011} proved the corresponding result.
+NP-hardness of MPE in SPNs was shown earlier by Peharz (see the discussion in
+\cite{conaty2017}) and via naive Bayes models \cite{peharz2017}.
+
+\begin{example}[Selective is not enough for marginal MAP]\label{ex:nb}
+A naive Bayes model with class $C$ is a selective SPN of height 2: a sum node over the
+states of $C$, each child a product of the indicator of $C=c$ and the feature leaves.
+With $C$ observed or maximised, \cref{thm:selective} applies. With $C$ hidden, the root
+is no longer deterministic with respect to the features, and marginal MAP over the
+features is NP-hard when the number of states is unbounded \cite[Thm.~5]{decampos2011}
+(as used in \cite{peharz2017,choi2017}).
+So selectivity gives tractable MPE but not tractable marginal MAP; the relevant
+property is determinism with respect to the query.
+\end{example}
+
+\begin{example}[Argmax-product can lose to max-product]\label{ex:amap}
+Theorem~5 of \cite{conaty2017} (arXiv v5) also states $S(\mathrm{amap}(S,e))\ge
+S(\mathrm{PD}(S,e))$ for every SPN, arguing that the configuration chosen by max-product at
+each sum node is among those argmax-product tries. That holds at a single sum node, but
+not below it, and the inequality fails. Let $X_1,X_2$ be binary and, for $v\in\{1,2\}$,
+$A_v=0.4\,[X_v{=}1]+0.2\,[X_v{=}0]+0.2\,[X_v{=}0]+0.2\,[X_v{=}0]$ (a sum node over four
+point-mass leaves), and
+\[
+S=0.51\;A_1\,[X_2{=}1]\;+\;0.49\;[X_1{=}1]\,A_2 .
+\]
+$S$ is smooth, decomposable and tree-shaped. Max-product chooses the first point mass in
+each $A_v$ (value $0.4>0.2$) and the left child at the root ($0.51\cdot0.4>0.49\cdot0.4$),
+returning $(1,1)$ with $S(1,1)=0.4$, which is optimal. Argmax-product evaluates each
+$A_v$ on its candidates and keeps $X_v=0$ ($0.6>0.4$), so the root compares $(0,1)$ and
+$(1,0)$ and returns $(0,1)$ with $S(0,1)=0.306$. Taking the better of the two outputs
+restores the guarantee at linear extra cost. This example is a regression test of the
+package, and \cref{sec:exp} shows that the reversal also occurs on random SPNs.
+\end{example}
+
+\paragraph{Succinctness.} One might hope to compile any SPN into a selective one.
+Choi and Darwiche \cite[Thm.~4]{choi2017} show that decomposable and smooth circuits can be
+exponentially more succinct than deterministic ones for the same marginals, and that MPE
+is NP-complete for decomposable smooth circuits \cite[Thm.~2]{choi2017}. Determinism is
+paid for in size; whether it is worth paying depends on the query workload.
+
+\section{A parameterised sufficient condition}\label{sec:answer}
+
+\begin{definition}[Non-deterministic width]
+Given $Q$ and $e$, let $\nd$ be the set of sum nodes that contain a query variable and are
+not $(Q,e)$-deterministic (in practice: not certified). The \emph{non-deterministic
+width} is $w=\max_{n\in\nd}|\scp(n)\cap Q|$ ($w=0$ if $\nd=\emptyset$). An \emph{island} is a node
+of $\nd$ reachable from the root by a path that meets no other node of $\nd$.
+\end{definition}
+
+\begin{proposition}\label{prop:islands}
+Let $S$ be smooth and decomposable. Then $\MMAP(Q,e)$ and a maximiser can be computed in
+time
+\[
+  O\Big(|S| + \textstyle\sum_{n \text{ island}} d^{\,|\scp(n)\cap Q|}\,|S_n|\Big)
+  \;\subseteq\; O\big(|S|\,(1+|\nd|\,d^{\,w})\big).
+\]
+In particular MAP is fixed-parameter tractable in $w$ (for bounded $d$), and polynomial
+whenever $w=O(\log_d|S|)$.
+\end{proposition}
+
+\begin{proof}
+For a node $n$ write $Q_n=\scp(n)\cap Q$ and
+$M(n)=\max_{q\in\val(Q_n)} S_n(q,e)$, with the hidden variables of $\scp(n)$ summed out and
+the evidence restricted to $\scp(n)$. We show that $M$ satisfies a local recursion on every
+node reachable from the root without entering an island.
+\emph{Leaf:} $M(n)$ is the maximum of the leaf over its allowed states if its variable is
+in $Q$, its value at $e$ if in $E$, and its total mass if in $H$.
+\emph{Product:} by decomposability the children's scopes are disjoint, so
+$S_n(q,e)=\prod_c S_c(q_c,e_c)$ with independent arguments $q_c$; the maximum of a
+product of non-negative functions of disjoint arguments is the product of the maxima,
+$M(n)=\prod_c M(c)$.
+\emph{Sum without query variables:} $Q_n=\emptyset$ and $M(n)=S_n(e)$ is a marginal.
+\emph{$(Q,e)$-deterministic sum:} by smoothness all children range over the same $Q_n$, and
+for every $q$ at most one term of $\sum_c w_{n,c}S_c(q,e)$ is non-zero, so the sum equals
+$\max_c w_{n,c}S_c(q,e)$; exchanging the two maxima gives $M(n)=\max_c w_{n,c}M(c)$.
+\emph{Island:} enumerate the $\prod_{v\in Q_n}|\val(X_v)|\le d^{|Q_n|}$ assignments of $Q_n$
+and evaluate $S_n$ at each by one marginal pass over the sub-circuit, in $O(|S_n|)$.
+All remaining nodes are computed in one pass, in $O(|S|)$. A maximiser is recovered top
+down: at a deterministic sum follow a child attaining the maximum, at a product follow all
+children, at an island copy its best enumerated assignment; the pieces assign disjoint
+sets of variables by decomposability, and by the recursion the assignment attains $M$ at
+the root. Every island lies in $\nd$, which gives the second bound.
+\end{proof}
+
+\begin{corollary}
+(i) $w=0$ recovers \cref{thm:qdet}, and with $H=\emptyset$ \cref{thm:selective}.
+(ii) Non-deterministic sum nodes whose scope contains only hidden or evidence variables do
+not count: an SPN that is deterministic on the query and arbitrarily non-deterministic on
+marginalised latent parts admits exact marginal MAP in linear time.
+(iii) If non-determinism is confined to sub-circuits over few query variables (for
+example mixtures at the bottom of a selective structure), the cost is $d^w$ per island.
+\end{corollary}
+
+\subsection{What the width can and cannot be replaced by}\label{sec:tight}
+
+\begin{remark}[One non-deterministic node suffices for hardness]
+The SPN in the proof of \cite[Thm.~1]{conaty2017} has a single sum node (the root) above $n$
+fully factorised products; it is not deterministic and has $w=n$. Hence the
+\emph{number} of non-deterministic sum nodes is not a useful parameter, while
+\cref{prop:islands} correctly charges $d^n$ there.
+\end{remark}
+
+\begin{remark}[Shape, height and fan-in do not help]
+Hardness holds for trees of height 2 \cite{conaty2017}. A sum node with $m$ children and
+weights $w_1,\dots,w_m$ equals a chain of $m-1$ binary sum nodes with renormalised weights
+($w_1a_1+\dots+w_ma_m=(w_1+\dots+w_{m-1})\big(\sum_{j<m}\tfrac{w_j}{w_1+\dots+w_{m-1}}a_j\big)+w_ma_m$),
+which keeps smoothness, decomposability and the computed function and only adds linearly
+many nodes. So MPE remains NP-hard for SPNs whose sum nodes all have fan-in 2. The width
+$w$ is unchanged by this rewriting, as it should be.
+\end{remark}
+
+\begin{remark}[Not necessary]
+\Cref{prop:islands} is a sufficient condition: a sum node can be $(Q,e)$-deterministic
+without a certificate, and Choi et al.\ \cite[Sec.~8.2]{choi2020pc} give a circuit that
+is not $Q$-deterministic yet whose max-product circuit computes marginal MAP. Exact
+characterisations of tractable MAP are, to our knowledge, open \cite{choi2020pc}.
+\end{remark}
+
+The island algorithm is conditioning \cite{pearl1988} applied locally, on the
+sub-circuits where maximisation and summation do not commute. A related global
+condition appears in Huang et al.\ \cite{huang2006}: their bound is exact when no sum
+node associated with a MAP variable lies below one that is not.
+
+\section{Algorithms for the general case}\label{sec:algos}
+
+\paragraph{Max-product} replaces sums containing query variables by maxima and backtracks.
+Its upward value is the value of the best single induced (parse) tree \cite{mei2018} and a
+lower bound on $S$ at the returned point \cite[proof of Thm.~4]{conaty2017}; it is exact
+under \cref{thm:qdet}, and an approximation within the factor of \cref{thm:conaty}(d) in
+general.
+\paragraph{Argmax-product} \cite{conaty2017} is often much better than max-product, but not
+always (\cref{ex:amap,sec:exp}); returning the better of the two costs one extra
+evaluation.
+\paragraph{Branch and bound.} Maximise at certified-deterministic sum nodes and sum at the
+others: the result is an upper bound on $\max_q S(q,e)$, because
+$\max_q\sum_c w_cS_c(q)\le\sum_c w_c\max_q S_c(q)$ at non-deterministic nodes and the other
+cases are equalities (proof of \cref{prop:islands}). This is the bound of Huang et al.\
+\cite{huang2006} and of \cite[Alg.~1]{choi2022}. Our solver branches on free query
+variables under non-deterministic sum nodes, prunes branches whose bound does not exceed
+the incumbent (initialised with max-product), and decodes in one pass once no such
+variable is free, because the bound is then exact. Mei et al.\ \cite{mei2018} use the
+marginal $S(\mathcal{X})$ of the remaining search space as a (looser) bound, together with
+forward checking and variable ordering.
+
+\section{Experiments}\label{sec:exp}
+
+The solvers are implemented in a small Julia package, \texttt{SPNMap} (described in
+\cref{app:code}; available from the author on request). Every number below is produced
+by one script of that package (fixed seed, 20 instances per cell, binary
+variables, single thread). The gap is $\log S(x^*)-\log S(\hat x)$ for the optimum $x^*$;
+``exact'' is the fraction of instances with gap $\le 10^{-9}$. Times are medians in
+milliseconds and include no compilation.
+
+\paragraph{Random non-selective SPNs.} Tree-shaped, sum and product layers alternating, 3
+children per sum, random scope splits, flat Dirichlet weights and leaves, depth 3. The
+optimum comes from brute force. MPE: $Q=X$; MMAP: $Q$ = first half, rest hidden.
+
+\begin{table}[h]\centering\small
+\input{../results/random_table.tex}
+\caption{Random non-selective SPNs. ``nodes'' = search nodes expanded (1 for one-pass methods).}
+\label{tab:random}
+\end{table}
+
+\paragraph{Islands.} $n=30$; sum nodes are deterministic (split on a variable) except
+mixtures over a fixed set of $k$ variables, which appear below the deterministic part,
+so $w=k$. The optimum is computed by the island algorithm (exact by
+\cref{prop:islands}; cross-checked against branch and bound and, at small $n$, brute force
+in the test suite).
+
+\begin{table}[h]\centering\small
+\input{../results/islands_table.tex}
+\caption{SPNs with non-deterministic width $w=k$. For ``island'', nodes = enumerated
+assignments.}
+\label{tab:islands}
+\end{table}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[width=0.7\linewidth,height=5.2cm,xlabel={non-deterministic width $w$},
+  ylabel={median time [ms]},legend pos=north west,legend style={font=\small}]
+\addplot table[x=k,y=island]{../results/islands_time.dat};
+\addplot table[x=k,y=bnb]{../results/islands_time.dat};
+\addplot table[x=k,y=maxproduct]{../results/islands_time.dat};
+\legend{island (exact),branch and bound (exact),max-product}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{Exact solvers against the non-deterministic width ($n=30$).}
+\label{fig:islands}
+\end{figure}
+
+\paragraph{Maximum independent set SPNs.} The height-2 construction of
+\cite[Thm.~1]{conaty2017} on random graphs with edge probability $0.3$; the optimum is
+computed by branch and bound (checked against brute force for $n=8$ in the tests).
+
+\begin{table}[h]\centering\small
+\input{../results/mis_table.tex}
+\caption{Hard instances: one non-deterministic sum node with $w=n$.}
+\label{tab:mis}
+\end{table}
+
+\input{results_discussion.tex}
+
+\paragraph{Limitations.} The SPNs are synthetic, small enough for brute force in
+\cref{tab:random}, and not learned from data; results on learned SPNs may differ (Conaty et
+al.\ report smaller gains of argmax-product on learned SPNs \cite{conaty2017}).
+Determinism is certified by a sufficient structural test, so the solvers can treat a
+deterministic node as non-deterministic (never the reverse). Timings come from a simple
+implementation (argmax-product re-evaluates sub-circuits; branch and bound uses a naive
+variable order) and are only comparable within this note. Twenty instances per cell
+support descriptive statements, not fine-grained comparisons.
+
+\section{Conclusion}
+
+MAP in non-selective SPNs is tractable exactly when maximisation can be pushed through
+sum nodes, i.e.\ when sum nodes are deterministic with respect to the query; selectivity
+is the special case $Q=X$. Beyond that, the exponential cost can be localised: it is
+exponential only in the number of query variables under non-deterministic sum nodes,
+and non-determinism over marginalised variables is free. Without such structure the
+problem is NP-hard and essentially inapproximable already for very shallow trees, so
+practical solvers combine cheap lower bounds (max-product, argmax-product) with exact
+branch and bound using circuit upper bounds.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Implementation}\label{app:code}
+
+\texttt{SPNMap} is a Julia package with no dependency beyond the standard library.
+An SPN is stored as a vector of nodes in topological order (children before parents, root
+last) with cached scopes; all values are kept in log space. Assignments are vectors whose
+entries are states or \texttt{missing} (unassigned). One routine does all upward passes:
+for each unassigned variable it either maximises or sums its leaves, and for each sum
+node it takes either the weighted maximum or the weighted sum. Every algorithm in this
+note is a choice of these two masks plus a top-down decoding pass:
+\begin{itemize}
+\item \emph{marginals}: sum everywhere; \emph{max-product}: maximise query leaves and every
+sum node with an unassigned query variable, then backtrack;
+\item \emph{argmax-product} \cite{conaty2017}: bottom-up candidate assignments, each sum node
+re-evaluating its children's candidates on itself;
+\item \emph{upper bound} \cite{huang2006,choi2022}: maximise at sum nodes certified
+deterministic (by a split variable that is not hidden), sum at the others;
+\item \emph{branch and bound}: depth-first over query variables under uncertified sum nodes,
+pruning with the upper bound, incumbent from max-product, one-pass decoding once the bound
+is exact;
+\item \emph{island algorithm} (\cref{prop:islands}): maximise through certified nodes, enumerate
+the free query variables of each island, decode;
+\item generators for random smooth decomposable SPNs (with a parameter choosing which sum
+nodes are deterministic) and for the maximum-independent-set SPNs of \cite{conaty2017}.
+\end{itemize}
+The test suite checks every exact solver against brute-force enumeration on random
+instances (with evidence, hidden variables and 2--3 states per variable), checks that
+max-product is exact on selective and $Q$-deterministic instances, that the certificate
+implies brute-force $Q$-determinism, that the bound is never below the optimum, that
+argmax-product reproduces the example of \cite[Fig.~4]{conaty2017} and the reversal of
+\cref{ex:amap}, that the island algorithm enumerates at most $d^w$ assignments
+per island, and that the MIS construction has optimum $\alpha(G)/c$.
+\end{document}
